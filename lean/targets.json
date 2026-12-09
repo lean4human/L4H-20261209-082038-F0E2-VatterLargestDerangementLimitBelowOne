@@ -24,6 +24,30 @@
           "value": "这道极值问题考察，在所有无限置换类中，收敛的错排比例可以从下方逼近 1 到什么程度。"
         }
       },
+      "review": {
+        "boundary_cases": "The paper includes the empty permutation in a nonempty class. Length zero contributes one count to both cardinalities and leaves the limit unchanged. The greatest-element assertion uses strict bounds below 1.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition asserts that one attainable L below 1 bounds every attainable l below 1. The p. 32 family yields a strictly larger attainable value below 1 for every candidate L.",
+          "correspondence": "Simultaneously reindexing positions and values gives Fin n permutations and preserves containment and fixed points. Finite slices, downward closure, real cardinality ratios and the atTop filter implement the source definitions.",
+          "definitions": "The p. 3 downsets of finite permutations are represented by their length slices and a pattern-closure proof. The p. 15 fixed-point-free condition gives the numerator of the real ratio on p. 18.",
+          "hypotheses": "The chosen class must be infinite, equivalently every slice is nonempty. Each compared value is a real limit of the full ratio sequence and is strictly below 1.",
+          "reviewer": "site-review-tOSLgD_L2ccDOn4yEVSd1rvg8nor6DqWrsPMa2Ie8oo",
+          "scope": "This target covers the maximum question on p. 18. The surrounding questions about classifying convergence, the attainable spectrum and classes with limit zero have independent mathematical requirements.",
+          "source_statement": "Vatter, arXiv:2602.16355v4, §4, p. 18, asks “Is there a largest possible limit strictly less than 1?” immediately after Question 4.3. Footnote (xx) points to the answer on p. 32."
+        },
+        "dependencies": "The target imports Mathlib for derangements and real convergence. The separate Solution.lean invokes the pinned TrureTuring theorem and transports its witness through the identical slice, containment and ratio definitions.",
+        "domains": "Lengths are natural numbers, permutations are bijections on Fin n, and admissible classes are infinite downsets under pattern containment. Ratios and limits are real numbers.",
+        "evidence": {
+          "audit_sha256": "56434c8a626edb29f8efc68b5c8f4d700fc6c8e024b2a9ffdf6e566186fe5008",
+          "owner_pull_request": 1,
+          "proposal_sha256": "da2541ffd625c3c23ef03e3f03dd603c4d5e5cd29a703f0894f6d17c6873572e"
+        },
+        "nonvacuity": "The increasing class provides a member at every length and realizes limit 0. The skew-sum classes of p. 32 have eventually k + 1 members, of which k are derangements.",
+        "preparer": "site-publication-a580cbe447369451973c087c1cd503fe4c151d0e",
+        "reviewer": "site-review-tOSLgD_L2ccDOn4yEVSd1rvg8nor6DqWrsPMa2Ie8oo",
+        "source_sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915",
+        "target_digest": "b485cc61d6b3b209a28c76010ee409274fd62bcbd8cbdc83382023d2395379c3"
+      },
       "source": {
         "authors": [
           "Vincent Vatter"
@@ -34,7 +58,7 @@
         "revision": "a580cbe447369451973c087c1cd503fe4c151d0e",
         "sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b485cc61d6b3b209a28c76010ee409274fd62bcbd8cbdc83382023d2395379c3"
     }
   }
