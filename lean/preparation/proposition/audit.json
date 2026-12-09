@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For k = 0 the empty position selection is unique and all comparisons are vacuous. For k = n the increasing position selection must be the identity.",
+      "clause": "pattern-closure",
+      "conclusion": "The smaller permutation then belongs to the k-th slice. Conversely, slicing a paper downset by length yields this membership rule.",
+      "definitions": "Equiv.Perm (Fin n) uses a bijection of the positions and values, indexed from zero. The order embedding selects subsequence positions, and the biconditional of comparisons exactly specifies their relative ranks.",
+      "dependencies": "Finite chains and Lean order embeddings express subsequences. The target's local Contains and PermClass reproduce the fixed TrureTuring carrier definitions.",
+      "hypotheses": "The larger permutation belongs to the n-th slice and its selected positions have the relative order of the smaller permutation. The embedding already implies k ≤ n.",
+      "nonvacuity": "The increasing permutations form a downset with a member in every slice. Selecting positions from an increasing permutation always yields an increasing pattern.",
+      "quantifiers": "For every pair of natural lengths k and n, closure applies to all permutations of the two lengths when a strictly increasing selection of k positions witnesses containment.",
+      "scope_and_credit": "Vatter v4 p. 3 defines pattern containment by an order-isomorphic subsequence and defines classes as downsets. The formal encoding uses the fixed TrureTuring definitions as credited in Target.lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A nonempty class contains the empty permutation under the paper's convention on p. 3. Extending a positive-length presentation by this single slice has no effect on the limit.",
+      "clause": "infinite-class",
+      "conclusion": "All slices are nonempty, and conversely their nonemptiness gives members of infinitely many different lengths. Thus the slice condition is equivalent to infinitude.",
+      "definitions": "Each individual length has finitely many permutations. An infinite downset therefore has unbounded lengths and contains the normalized pattern of the first n positions of some member of length at least n.",
+      "dependencies": "Set.Nonempty over each finite slice and the downset property provide the equivalence with unbounded permutation length.",
+      "hypotheses": "Downward closure is used to fill the shorter slices. The paper restricts to infinite classes so the ratios exist at arbitrarily large lengths.",
+      "nonvacuity": "The increasing class has exactly one member per slice and still gives an infinite class with every denominator positive.",
+      "quantifiers": "The witness class must have a member at every natural length. The clause makes no uniform demand on how many members a slice contains.",
+      "scope_and_credit": "Vatter v4 p. 18 excludes finite classes to avoid eventually undefined ratios. Neither his question nor the frozen carrier imposes growth of slice sizes or finiteness of the basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the empty permutation is a derangement, giving ratio 1 in a nonempty class. At length one the sole permutation has a fixed point, giving ratio 0.",
+      "clause": "derangement-proportion",
+      "conclusion": "The two subtype cardinalities give the exact quotient |C_n^circ|/|C_n| in the reals. The numerator is bounded above by the denominator.",
+      "definitions": "Mathlib derangements (Fin n) is the set of permutations that move every position. Shifting all positions and values simultaneously by one preserves the fixed-point condition from the paper.",
+      "dependencies": "Mathlib derangements and Fintype.card supply the fixed-point test and finite counts. Division is real-valued because the numerator has type ℝ.",
+      "hypotheses": "For the infinite class in Attained, the slice subtype is nonempty. Its finite cardinality is positive, so the denominator remains positive after the real cast.",
+      "nonvacuity": "An empty numerator is permitted, for example for the increasing class at every positive length, while the nonempty slice gives a nonzero denominator.",
+      "quantifiers": "At every fixed n the denominator counts all permutations in that slice, and the numerator counts each fixed-point-free member of that same slice once.",
+      "scope_and_credit": "The derangement definition is Vatter v4 §4, p. 15, and the quotient for its length slices is on p. 18. The frozen formula follows the pinned TrureTuring ratio after unfolding its IsDerangement alias.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each proportion lies in [0,1], so every convergent proportion has its limit in that closed interval. The first few slice values, including length zero, do not affect convergence.",
+      "clause": "attainable-limit",
+      "conclusion": "Attained l holds exactly when at least one permissible class realizes l as an actual limit of its derangement proportions.",
+      "definitions": "Tendsto from atTop on the natural lengths to nhds l in the reals expresses convergence of the sequence of exact proportions as the length tends to infinity.",
+      "dependencies": "The local ratio defines the real sequence and Mathlib Filter.Tendsto, atTop and nhds express the limiting behavior.",
+      "hypotheses": "All slices of the witness class are nonempty. Full-sequence convergence to l is required of that class, so oscillating ratios do not produce an attained value.",
+      "nonvacuity": "The infinite increasing class has ratio zero at all positive lengths and therefore realizes the value zero.",
+      "quantifiers": "For each proposed real value l, a single infinite permutation class must witness full-sequence convergence to that value. The class may depend on l.",
+      "scope_and_credit": "The use of attainment follows Vatter v4 p. 18, where the possible values refer to limits of infinite-class ratios. The neighboring question about all attainable values is a separate classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value 1 is excluded from both quantifiers by strict inequalities. Equality with L is allowed by the weak inequality, and a supremum would count only if it is attained below 1.",
+      "clause": "greatest-below-one",
+      "conclusion": "The target is the affirmative proposition of the question. A witness l with L < l < 1 and Attained l contradicts its required inequality l ≤ L and proves the negation.",
+      "definitions": "A greatest element of the attainable set intersected with the open ray below 1 is precisely an element of that intersection that bounds all its elements from above.",
+      "dependencies": "The Lean target uses real order and the local Attained predicate. The fixed TrureTuring theorem supplies a witness above each proposed L in the proof submission.",
+      "hypotheses": "L < 1 and Attained L apply to the candidate maximum. The separate premises l < 1 and Attained l restrict each comparison value.",
+      "nonvacuity": "Zero is attained by the increasing class. The p. 32 construction attains k/(k+1) for every natural k, so the set being bounded has elements arbitrarily close to 1 from below.",
+      "quantifiers": "The existential real L must be attainable and strictly below 1. Every real l satisfying both the same strict bound and attainment must be at most L.",
+      "scope_and_credit": "Vatter v4 p. 18 asks this unnumbered question after Question 4.3. V4 p. 32 credits Wenlin Zhang and Haobo Ma with the negative answer, and the pinned Lean theorem formalizes the cofinal family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "da2541ffd625c3c23ef03e3f03dd603c4d5e5cd29a703f0894f6d17c6873572e",
+  "repository": "lean4human/L4H-20261209-082038-F0E2-VatterLargestDerangementLimitBelowOne",
+  "reviewer_operation": "site-review-tOSLgD_L2ccDOn4yEVSd1rvg8nor6DqWrsPMa2Ie8oo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed v4 text on p. 3 defines pattern containment and permutation downsets, p. 15 defines derangements, and p. 18 constructs the ratio on length slices and restricts attention to infinite classes. The sentence after Question 4.3 about a largest possible limit strictly less than 1 is captured by the existence of an attained L < 1 with every attained l < 1 bounded by L. The two class quantifiers needed for attainment arise through separate uses of Attained. The frozen README's definition of attainment and its final question together express these obligations, and the recorded excerpts and Lean fragments are exact substrings. The p. 32 update attributed to Zhang and Ma gives the full written refutation by limits k/(k+1) approaching 1 from below. Question 4.3 and the surrounding spectrum and zero-limit classification questions are separately located in the same paragraph.",
+  "source_digest": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915",
+  "target_id": "proposition"
+}
