@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation class is a set of finite permutations closed under taking subsequences and replacing their entries by their relative ranks.",
+      "id": "pattern-closure",
+      "lean_fragment": "def VatterDerangementLimit.Contains {k n : ℕ}\n    (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- A permutation class is a family of slices closed under taking patterns. -/\nstructure VatterDerangementLimit.PermClass where\n  mem : (n : ℕ) → Set (Equiv.Perm (Fin n))\n  downset : ∀ k n σ π, π ∈ mem n → VatterDerangementLimit.Contains σ π → σ ∈ mem k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each length slice of an infinite class is nonempty, because an infinite class has permutations of arbitrarily large length.",
+      "id": "infinite-class",
+      "lean_fragment": "(∀ n, (C.mem n).Nonempty)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $C_n$ be its permutations of length $n$ and let $C_n^\\circ$ be the members of $C_n$ with no fixed points.",
+      "id": "derangement-proportion",
+      "lean_fragment": "noncomputable def VatterDerangementLimit.ratio (C : VatterDerangementLimit.PermClass)\n    (n : ℕ) : ℝ :=\n  (Fintype.card {π : C.mem n // π.val ∈ derangements (Fin n)} : ℝ) /\n    Fintype.card (C.mem n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call a real number $\\ell$ attainable if there is such a class $C$ for which $|C_n^\\circ|/|C_n|\\to\\ell$ as $n\\to\\infty$.",
+      "id": "attainable-limit",
+      "lean_fragment": "def VatterDerangementLimit.Attained (l : ℝ) : Prop :=\n  ∃ C : VatterDerangementLimit.PermClass, (∀ n, (C.mem n).Nonempty) ∧\n    Tendsto (VatterDerangementLimit.ratio C) atTop (nhds l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is there an attainable $L<1$ such that every attainable $\\ell<1$ satisfies $\\ell\\le L$?",
+      "id": "greatest-below-one",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ L : ℝ, L < 1 ∧ VatterDerangementLimit.Attained L ∧\n    ∀ l : ℝ, l < 1 → VatterDerangementLimit.Attained l → l ≤ L",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a580cbe447369451973c087c1cd503fe4c151d0e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses existence of a greatest attained real limit below 1 using the full class of infinite permutation downsets and the actual proportion of fixed-point-free members at each length.",
+      "credit": "Vincent Vatter posed the question in §4, p. 18. The v4 update on p. 32 credits Wenlin Zhang and Haobo Ma with the skew-sum construction and negative answer. The pinned TrureTuring declaration supplies the Lean formalization of cofinality below one.",
+      "motivation": "The paper asks how large a convergent derangement proportion can be among infinite permutation classes. Its example Av(123) has limit 9/16, and the follow-up asks whether the attainable values strictly below 1 have a greatest element.",
+      "statement": "For an infinite permutation class $C$, let $C_n$ be its permutations of length $n$ and let $C_n^\\circ$ be the members of $C_n$ with no fixed points. Call a real number $\\ell$ attainable if there is such a class $C$ for which $|C_n^\\circ|/|C_n|\\to\\ell$ as $n\\to\\infty$.\n\nIs there an attainable $L<1$ such that every attainable $\\ell<1$ satisfies $\\ell\\le L$?",
+      "title": "Vatter’s question on the largest limiting derangement proportion below 1"
+    },
+    "zh": {
+      "contribution": "Lean 命题在所有无限置换下集中逐长度计算无不动点成员的比例，并精确陈述严格小于 1 的实数可达极限是否存在最大值。",
+      "credit": "Vincent Vatter 在第 4 节第 18 页提出原问。v4 第 32 页的更新将斜和构造及否定答案归功于 Wenlin Zhang 和 Haobo Ma。固定版本中的 TrureTuring 声明形式化了这些极限在 1 下方的共尾性。",
+      "motivation": "原文研究无限置换类的错排比例在收敛时能有多大。Av(123) 的极限为 9/16，后续追问严格小于 1 的可达极限是否有最大值。",
+      "statement": "设 $C$ 为无限置换类，$C_n$ 为其中长度为 $n$ 的置换所成的集合，$C_n^\\circ$ 为 $C_n$ 中没有不动点的置换所成的集合。若存在这样的 $C$，使得 $|C_n^\\circ|/|C_n|\\to\\ell$（$n\\to\\infty$），则称实数 $\\ell$ 可以达到。\n\n是否存在一个可以达到的 $L<1$，使得每个可以达到的 $\\ell<1$ 都满足 $\\ell\\le L$？",
+      "title": "Vatter 关于严格小于 1 的最大错排比例极限的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-082038-F0E2-VatterLargestDerangementLimitBelowOne",
+  "review_scope": {
+    "boundary_cases": "The paper includes the empty permutation in a nonempty class. Length zero contributes one count to both cardinalities and leaves the limit unchanged. The greatest-element assertion uses strict bounds below 1.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition asserts that one attainable L below 1 bounds every attainable l below 1. The p. 32 family yields a strictly larger attainable value below 1 for every candidate L.",
+      "correspondence": "Simultaneously reindexing positions and values gives Fin n permutations and preserves containment and fixed points. Finite slices, downward closure, real cardinality ratios and the atTop filter implement the source definitions.",
+      "definitions": "The p. 3 downsets of finite permutations are represented by their length slices and a pattern-closure proof. The p. 15 fixed-point-free condition gives the numerator of the real ratio on p. 18.",
+      "hypotheses": "The chosen class must be infinite, equivalently every slice is nonempty. Each compared value is a real limit of the full ratio sequence and is strictly below 1.",
+      "reviewer": "site-review-tOSLgD_L2ccDOn4yEVSd1rvg8nor6DqWrsPMa2Ie8oo",
+      "scope": "This target covers the maximum question on p. 18. The surrounding questions about classifying convergence, the attainable spectrum and classes with limit zero have independent mathematical requirements.",
+      "source_statement": "Vatter, arXiv:2602.16355v4, §4, p. 18, asks “Is there a largest possible limit strictly less than 1?” immediately after Question 4.3. Footnote (xx) points to the answer on p. 32."
+    },
+    "dependencies": "The target imports Mathlib for derangements and real convergence. The separate Solution.lean invokes the pinned TrureTuring theorem and transports its witness through the identical slice, containment and ratio definitions.",
+    "domains": "Lengths are natural numbers, permutations are bijections on Fin n, and admissible classes are infinite downsets under pattern containment. Ratios and limits are real numbers.",
+    "nonvacuity": "The increasing class provides a member at every length and realizes limit 0. The skew-sum classes of p. 32 have eventually k + 1 members, of which k are derangements.",
+    "preparer": "site-publication-a580cbe447369451973c087c1cd503fe4c151d0e",
+    "reviewer": "site-review-tOSLgD_L2ccDOn4yEVSd1rvg8nor6DqWrsPMa2Ie8oo",
+    "source_sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915",
+    "target_digest": "b485cc61d6b3b209a28c76010ee409274fd62bcbd8cbdc83382023d2395379c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vincent Vatter"
+    ],
+    "locator": "arXiv:2602.16355v4, §4, p. 18, unnumbered question immediately after Question 4.3, “Is there a largest possible limit strictly less than 1?” and footnote (xx). The written refutation appears in Updates and acknowledgements, p. 32.",
+    "path": "README.md",
+    "prior_credit": "Vincent Vatter posed the question. The v4 update credits Wenlin Zhang and Haobo Ma for the skew-sum construction of an infinite permutation class with limiting proportion k/(k+1) for each nonnegative integer k. These limits approach 1 from below, so every proposed largest attainable limit below 1 is exceeded by another attainable limit below 1.",
+    "revision": "a580cbe447369451973c087c1cd503fe4c151d0e",
+    "sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915"
+  },
+  "source_digest": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915",
+  "sources": {
+    "README.md": {
+      "sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Derangements.Basic\nimport Mathlib.Topology.Instances.Real.Lemmas\n\n-- Carrier definitions follow TrureTuring's DerangementRatioNonconvergence.\nopen scoped Classical\nopen Filter Topology\n\n/-- Select increasing positions and preserve all relative comparisons. -/\ndef VatterDerangementLimit.Contains {k n : ℕ}\n    (σ : Equiv.Perm (Fin k)) (π : Equiv.Perm (Fin n)) : Prop :=\n  ∃ f : Fin k ↪o Fin n, ∀ i j, σ i < σ j ↔ π (f i) < π (f j)\n\n/-- A permutation class is a family of slices closed under taking patterns. -/\nstructure VatterDerangementLimit.PermClass where\n  mem : (n : ℕ) → Set (Equiv.Perm (Fin n))\n  downset : ∀ k n σ π, π ∈ mem n → VatterDerangementLimit.Contains σ π → σ ∈ mem k\n\n/-- The real proportion of fixed-point-free members of a length slice. -/\nnoncomputable def VatterDerangementLimit.ratio (C : VatterDerangementLimit.PermClass)\n    (n : ℕ) : ℝ :=\n  (Fintype.card {π : C.mem n // π.val ∈ derangements (Fin n)} : ℝ) /\n    Fintype.card (C.mem n)\n\n/-- Nonempty slices at every length represent the paper's infinite classes. -/\ndef VatterDerangementLimit.Attained (l : ℝ) : Prop :=\n  ∃ C : VatterDerangementLimit.PermClass, (∀ n, (C.mem n).Nonempty) ∧\n    Tendsto (VatterDerangementLimit.ratio C) atTop (nhds l)\n\n/-- Vatter's affirmative largest-limit proposition, arXiv:2602.16355v4, §4, p. 18. -/\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, L < 1 ∧ VatterDerangementLimit.Attained L ∧\n    ∀ l : ℝ, l < 1 → VatterDerangementLimit.Attained l → l ≤ L\n",
+    "state": "preparing",
+    "target_digest": "b485cc61d6b3b209a28c76010ee409274fd62bcbd8cbdc83382023d2395379c3"
+  },
+  "target_id": "proposition"
+}
