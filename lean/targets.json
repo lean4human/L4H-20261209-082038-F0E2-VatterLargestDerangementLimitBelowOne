@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-082038-F0E2-VatterLargestDerangementLimitBelowOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "For an infinite permutation class $C$, let $C_n$ be its permutations of length $n$ and let $C_n^\\circ$ be the members of $C_n$ with no fixed points. Call a real number $\\ell$ attainable if there is such a class $C$ for which $|C_n^\\circ|/|C_n|\\to\\ell$ as $n\\to\\infty$.\n\nIs there an attainable $L<1$ such that every attainable $\\ell<1$ satisfies $\\ell\\le L$?",
+          "title": "Vatter’s question on the largest limiting derangement proportion below 1",
+          "value": "This extremal question asks how close a convergent derangement proportion can get to 1 within the family of all infinite permutation classes."
+        },
+        "zh": {
+          "statement": "设 $C$ 为无限置换类，$C_n$ 为其中长度为 $n$ 的置换所成的集合，$C_n^\\circ$ 为 $C_n$ 中没有不动点的置换所成的集合。若存在这样的 $C$，使得 $|C_n^\\circ|/|C_n|\\to\\ell$（$n\\to\\infty$），则称实数 $\\ell$ 可以达到。\n\n是否存在一个可以达到的 $L<1$，使得每个可以达到的 $\\ell<1$ 都满足 $\\ell\\le L$？",
+          "title": "Vatter 关于严格小于 1 的最大错排比例极限的问题",
+          "value": "这道极值问题考察，在所有无限置换类中，收敛的错排比例可以从下方逼近 1 到什么程度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vincent Vatter"
+        ],
+        "locator": "arXiv:2602.16355v4, §4, p. 18, unnumbered question immediately after Question 4.3, “Is there a largest possible limit strictly less than 1?” and footnote (xx). The written refutation appears in Updates and acknowledgements, p. 32.",
+        "path": "README.md",
+        "prior_credit": "Vincent Vatter posed the question. The v4 update credits Wenlin Zhang and Haobo Ma for the skew-sum construction of an infinite permutation class with limiting proportion k/(k+1) for each nonnegative integer k. These limits approach 1 from below, so every proposed largest attainable limit below 1 is exceeded by another attainable limit below 1.",
+        "revision": "a580cbe447369451973c087c1cd503fe4c151d0e",
+        "sha256": "c970a6106988b2b60a15cf68760e9d0937ef6a36b1dba9e3826f11aa4ce8a915"
+      },
+      "state": "preparing",
+      "target_digest": "b485cc61d6b3b209a28c76010ee409274fd62bcbd8cbdc83382023d2395379c3"
+    }
+  }
 }
